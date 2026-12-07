@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROSTUTI 360 | Study &amp; CBT Mock Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-navy: #0f172a;
+      --bg-surface: #162238;
+      --royal-blue: #0f4c81;
+      --royal-blue-hover: #155e9c;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --border: #1e293b;
+      --border-light: rgba(148, 163, 184, 0.24);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Header */
+    .portal-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .stat-pill.coming {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, var(--royal-blue), #0a355c);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 560px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      min-height: 42px;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .home-btn {
+      background: var(--royal-blue);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 42px;
+      transition: background 0.2s ease;
+    }
+
+    .home-btn:hover {
+      background: var(--royal-blue-hover);
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(15, 76, 129, 0.72), rgba(22, 34, 56, 0.96));
+      border: 1px solid var(--border-light);
+      border-left: 5px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 26px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    /* Breadcrumb Row */
+    .breadcrumb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .breadcrumb-text strong {
+      color: var(--gold);
+    }
+
+    /* View 1: Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .subject-card {
+      background: linear-gradient(155deg, rgba(15, 76, 129, 0.75), rgba(22, 34, 56, 0.95));
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .sub-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sub-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .sub-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sub-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fde68a;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sub-cta {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    /* View 2: Subject Detail Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--royal-blue);
+      color: #ffffff;
+      border-color: var(--gold);
+    }
+
+    /* Chapter Cards (Expandable Resource Hub) */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chapter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .chapter-card.expanded {
+      border-color: var(--gold);
+    }
+
+    .chapter-header {
+      width: 100%;
+      background: rgba(15, 76, 129, 0.36);
+      border: none;
+      color: var(--text-main);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      min-height: 56px;
+    }
+
+    .chapter-header:hover {
+      background: rgba(15, 76, 129, 0.54);
+    }
+
+    .ch-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ch-num-badge {
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ch-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .ch-chevron {
+      font-size: 18px;
+      color: var(--gold);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .chapter-card.expanded .ch-chevron {
+      transform: rotate(180deg);
+    }
+
+    .chapter-body {
+      display: none;
+      padding: 18px 20px 22px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .chapter-card.expanded .chapter-body {
+      display: block;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .res-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 46px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .res-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .res-btn.yt {
+      background: #991b1b;
+      color: #ffffff;
+      border: 1px solid #ef4444;
+    }
+
+    .res-btn.pdf {
+      background: var(--royal-blue);
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mock-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mock-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mock-info {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      border-radius: 9px;
+      padding: 10px 14px;
+      transition: filter 0.2s ease;
+    }
+
+    .launch-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-light);
+      border-radius: 14px;
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .search-results-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* Section 5.11: Strict Mobile-First Responsiveness (< 768px) */
+    @media (max-width: 767px) {
+      .portal-header {
+        padding: 12px 14px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-controls {
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .home-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .main-wrap {
+        padding: 18px 14px 40px;
+      }
+
+      .hero-banner {
+        padding: 18px 16px;
+      }
+
+      .subject-grid,
+      .resource-grid,
+      .mock-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs-bar {
+        flex-direction: column;
+      }
+
+      .tab-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .res-btn,
+      .launch-btn {
+        width: 100%;
+        min-height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="brand-link" id="brandHomeBtn" role="button" tabindex="0">
+        <img class="brand-logo" src="logo.png" alt="Prostuti 360 Logo">
+        <span class="brand-title">PROSTUTI 360 <span>| Study &amp; CBT Mock Portal</span></span>
+      </div>
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search chapters or mocks..." aria-label="Search chapters">
+        </div>
+        <button class="home-btn" id="homeBreadcrumbBtn" type="button">Home / All Subjects</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="hero-banner" id="heroBanner">
+      <h1>Free Chapter-Wise Study Hub &amp; CBT Mock Arena</h1>
+      <p>Access video lectures, bilingual quick revision notes, top 30 MCQ booklets, and free online mock tests — optimized for both desktop and mobile.</p>
+    </section>
+
+    <div class="breadcrumb-row" id="breadcrumbRow" style="display:none;">
+      <div class="breadcrumb-text" id="breadcrumbText"></div>
+    </div>
+
+    <div id="portalRoot"></div>
+  </main>
+
+  <script src="catalog.js"></script>
+  <script>
+    const catalog = (typeof portalCatalog !== "undefined" && Array.isArray(portalCatalog))
+      ? portalCatalog
+      : [];
+
+    let activeSubjectId = null;
+    let activeTab = "chapters"; // "chapters" | "fullMocks"
+    let expandedChapterId = null;
+
+    const portalRoot = document.getElementById("portalRoot");
+    const heroBanner = document.getElementById("heroBanner");
+    const breadcrumbRow = document.getElementById("breadcrumbRow");
+    const breadcrumbText = document.getElementById("breadcrumbText");
+    const searchInput = document.getElementById("searchInput");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function countSubjectMocks(sub) {
+      const chMocks = (sub.chapters || []).reduce((acc, ch) => acc + ((ch.mocks || []).length), 0);
+      const fMocks = (sub.fullMocks || []).length;
+      return chMocks + fMocks;
+    }
+
+    function renderHomeView() {
+      activeSubjectId = null;
+      expandedChapterId = null;
+      heroBanner.style.display = "block";
+      breadcrumbRow.style.display = "none";
+
+      if (catalog.length === 0) {
+        portalRoot.innerHTML = `<div class="empty-state">No subjects found in catalog.js.</div>`;
+        return;
+      }
+
+      let html = `<div class="subject-grid">`;
+      catalog.forEach((sub) => {
+        const chCount = (sub.chapters || []).length;
+        const mockCount = countSubjectMocks(sub);
+        html += `
+          <article class="subject-card" data-sub-id="${escapeHtml(sub.id)}" tabindex="0" role="button">
+            <div class="sub-top">
+              <div class="sub-icon">${escapeHtml(sub.icon || "📘")}</div>
+              <div class="sub-name">${escapeHtml(sub.name)}</div>
+            </div>
+            <div class="sub-stats">
+              ${chCount > 0
+                ? `<span class="stat-pill">${chCount} ${chCount === 1 ? "Chapter" : "Chapters"}</span>
+                   <span class="stat-pill">${mockCount} ${mockCount === 1 ? "CBT Mock" : "CBT Mocks"}</span>`
+                : `<span class="stat-pill coming">Chapters Coming Soon</span>`
+              }
+            </div>
+            <div class="sub-cta">${chCount > 0 ? "Explore Modules &amp; Mocks &rarr;" : "Chapters Coming Soon"}</div>
+          </article>
+        `;
+      });
+      html += `</div>`;
+      portalRoot.innerHTML = html;
+
+      portalRoot.querySelectorAll(".subject-card").forEach((card) => {
+        const openSub = () => {
+          const id = card.getAttribute("data-sub-id");
+          openSubject(id, null, true);
+        };
+        card.addEventListener("click", openSub);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openSub();
+          }
+        });
+      });
+    }
+
+    function renderChapterCardHtml(ch, isExpanded) {
+      const mocks = ch.mocks || [];
+      let mocksHtml = "";
+      if (mocks.length > 0) {
+        mocksHtml = `<div class="mock-grid">` + mocks.map((m) => `
+          <div class="mock-card">
+            <div>
+              <div class="mock-title">${escapeHtml(m.title)}</div>
+              <div class="mock-info">${m.questionsCount} Questions &bull; ${m.durationMin} Mins</div>
+            </div>
+            <a class="launch-btn" href="exam.html?file=${encodeURIComponent(m.file)}">Start CBT Mock &rarr;</a>
+          </div>
+        `).join("") + `</div>`;
+      } else {
+        mocksHtml = `<div class="empty-state">CBT Mock tests for this chapter will be added soon.</div>`;
+      }
+
+      return `
+        <article class="chapter-card ${isExpanded ? "expanded" : ""}" id="ch-card-${escapeHtml(ch.id)}" data-ch-id="${escapeHtml(ch.id)}">
+          <button class="chapter-header" type="button">
+            <div class="ch-meta">
+              <span class="ch-num-badge">${escapeHtml(ch.number)}</span>
+              <span class="ch-title">${escapeHtml(ch.title)}</span>
+            </div>
+            <span class="ch-chevron">&#9662;</span>
+          </button>
+          <div class="chapter-body">
+            <div class="section-label">Chapter Study Resources</div>
+            <div class="resource-grid">
+              <a class="res-btn yt" href="${escapeHtml(ch.theoryVideoUrl || "#")}" target="_blank" rel="noopener">Theory Video (YouTube)</a>
+              <a class="res-btn yt" href="${escapeHtml(ch.mcqVideoUrl || "#")}" target="_blank" rel="noopener">MCQ Video (YouTube)</a>
+              <a class="res-btn pdf" href="${escapeHtml(ch.notesPdfUrl || "#")}" target="_blank" rel="noopener">Quick Revision PDF</a>
+              <a class="res-btn pdf" href="${escapeHtml(ch.top30PdfUrl || "#")}" target="_blank" rel="noopener">Top 30 MCQ PDF</a>
+            </div>
+            <div class="section-label">Chapter-Wise CBT Mock Tests</div>
+            ${mocksHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSubjectView(sub) {
+      heroBanner.style.display = "none";
+      breadcrumbRow.style.display = "flex";
+      breadcrumbText.innerHTML = `Home &rsaquo; <strong>${escapeHtml(sub.name)}</strong>`;
+
+      let html = `
+        <div class="tabs-bar">
+          <button class="tab-btn ${activeTab === "chapters" ? "active" : ""}" id="tabChapters" type="button">
+            Chapter-Wise Modules (${(sub.chapters || []).length})
+          </button>
+          <button class="tab-btn ${activeTab === "fullMocks" ? "active" : ""}" id="tabFullMocks" type="button">
+            Subject-Wise Full Mocks (Mixed) (${(sub.fullMocks || []).length})
+          </button>
+        </div>
+      `;
+
+      if (activeTab === "chapters") {
+        const chapters = sub.chapters || [];
+        if (chapters.length === 0) {
+          html += `<div class="empty-state">Chapters Coming Soon — new lessons, revision PDFs, and CBT mocks for ${escapeHtml(sub.name)} will be published here shortly.</div>`;
+        } else {
+          html += `<div class="chapter-list">`;
+          chapters.forEach((ch) => {
+            html += renderChapterCardHtml(ch, expandedChapterId === ch.id);
+          });
+          html += `</div>`;
+        }
+      } else {
+        const fullMocks = sub.fullMocks || [];
+        if (fullMocks.length === 0) {
+          html += `<div class="empty-state">Full-length mixed mock tests for ${escapeHtml(sub.name)} will be uploaded soon.</div>`;
+        } else {
+          html += `<div class="mock-grid">` + fullMocks.map((m) => `
+            <div class="mock-card">
+              <div>
+                <div class="mock-title">${escapeHtml(m.title)}</div>
+                <div class="mock-info">${m.questionsCount} Mixed Questions &bull; ${m.durationMin} Mins</div>
+              </div>
+              <a class="launch-btn" href="exam.html?file=${encodeURIComponent(m.file)}">Launch Full Mock &rarr;</a>
+            </div>
+          `).join("") + `</div>`;
+        }
+      }
+
+      portalRoot.innerHTML = html;
+
+      document.getElementById("tabChapters").addEventListener("click", () => {
+        activeTab = "chapters";
+        renderSubjectView(sub);
+      });
+
+      document.getElementById("tabFullMocks").addEventListener("click", () => {
+        activeTab = "fullMocks";
+        renderSubjectView(sub);
+      });
+
+      portalRoot.querySelectorAll(".chapter-header").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".chapter-card");
+          const chId = card.getAttribute("data-ch-id");
+          const isNowExpanded = !card.classList.contains("expanded");
+          card.classList.toggle("expanded", isNowExpanded);
+          expandedChapterId = isNowExpanded ? chId : null;
+        });
+      });
+    }
+
+    function openSubject(subId, chId, pushUrl) {
+      const sub = catalog.find((s) => s.id === subId);
+      if (!sub) {
+        renderHomeView();
+        return;
+      }
+      activeSubjectId = sub.id;
+      activeTab = "chapters";
+      expandedChapterId = chId || ((sub.chapters && sub.chapters.length === 1) ? sub.chapters[0].id : null);
+      renderSubjectView(sub);
+
+      if (pushUrl && window.history && window.history.replaceState) {
+        const url = chId ? `?ch=${encodeURIComponent(chId)}` : `?sub=${encodeURIComponent(sub.id)}`;
+        try { window.history.replaceState(null, "", url); } catch (_) {}
+      }
+
+      if (chId) {
+        const target = document.getElementById(`ch-card-${chId}`);
+        if (target) {
+          setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+        }
+      }
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        if (activeSubjectId) {
+          const sub = catalog.find((s) => s.id === activeSubjectId);
+          if (sub) renderSubjectView(sub);
+          else renderHomeView();
+        } else {
+          renderHomeView();
+        }
+        return;
+      }
+
+      heroBanner.style.display = "none";
+      breadcrumbRow.style.display = "none";
+
+      const matches = [];
+      catalog.forEach((sub) => {
+        (sub.chapters || []).forEach((ch) => {
+          const hay = `${sub.name} ${ch.number} ${ch.title}`.toLowerCase();
+          if (hay.includes(q)) {
+            matches.push({ sub, ch });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        portalRoot.innerHTML = `<div class="empty-state">No chapters found matching "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      let html = `<div class="search-results-heading">Matching Chapters (${matches.length})</div><div class="chapter-list">`;
+      matches.forEach(({ ch }) => {
+        html += renderChapterCardHtml(ch, true);
+      });
+      html += `</div>`;
+      portalRoot.innerHTML = html;
+
+      portalRoot.querySelectorAll(".chapter-header").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.closest(".chapter-card").classList.toggle("expanded");
+        });
+      });
+    }
+
+    function goHome() {
+      searchInput.value = "";
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", window.location.pathname); } catch (_) {}
+      }
+      renderHomeView();
+    }
+
+    document.getElementById("homeBreadcrumbBtn").addEventListener("click", goHome);
+    document.getElementById("brandHomeBtn").addEventListener("click", goHome);
+    searchInput.addEventListener("input", (e) => handleSearch(e.target.value));
+
+    // Deep-link URL parameter support (?sub=... and ?ch=...)
+    (function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const chParam = params.get("ch");
+      const subParam = params.get("sub");
+
+      if (chParam) {
+        for (const sub of catalog) {
+          const found = (sub.chapters || []).find((c) => c.id.toLowerCase() === chParam.toLowerCase());
+          if (found) {
+            openSubject(sub.id, found.id, false);
+            return;
+          }
+        }
+      }
+
+      if (subParam) {
+        const sub = catalog.find((s) => s.id.toLowerCase() === subParam.toLowerCase());
+        if (sub) {
+          openSubject(sub.id, null, false);
+          return;
+        }
+      }
+
+      renderHomeView();
+    })();
+  </script>
+</body>
+</html>
